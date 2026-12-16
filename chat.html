@@ -6,106 +6,186 @@
 <title>SamyxAI - AI Assistant</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#151c60,#03051a 70%);
+color:white;
+min-height:100vh;
+padding:20px;
 }
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: white;
-    background:
-        radial-gradient(ellipse at 50% 20%, #10165b 0%, #03051c 55%, #01020c 100%);
-    overflow-x: hidden;
+header{text-align:right;margin-bottom:35px}
+
+.home{
+color:white;text-decoration:none;
+border:1px solid #a34cff;
+padding:12px 22px;
+border-radius:30px;
 }
 
-header {
-    display: flex;
-    justify-content: flex-end;
-    padding: 22px 5%;
+main{max-width:1000px;margin:auto;text-align:center}
+
+h1{
+font-size:clamp(45px,10vw,80px);
+background:linear-gradient(90deg,#fff,#c44cff,#00cfff);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:10px;
 }
 
-.home {
-    text-decoration: none;
-    color: white;
-    padding: 12px 25px;
-    border: 2px solid #8b35ff;
-    border-radius: 30px;
-    box-shadow: 0 0 18px #602aff;
+.tagline{color:#65dfff;font-size:20px;margin-bottom:12px}
+
+.subtitle{color:#d6d8ff;line-height:1.6;margin-bottom:30px}
+
+.features{
+display:flex;justify-content:center;
+flex-wrap:wrap;gap:12px;margin-bottom:35px;
 }
 
-main {
-    max-width: 1150px;
-    margin: 25px auto;
-    padding: 20px;
-    text-align: center;
+.feature{
+background:#10163a;
+border:1px solid #873eff;
+border-radius:30px;
+padding:13px 18px;
+box-shadow:0 0 12px #4924a0;
 }
 
-.brand {
-    font-size: clamp(45px, 9vw, 85px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -3px;
-    background: linear-gradient(90deg, white 35%, #c54cff 65%, #00cfff);
-    -webkit-background-clip: text;
-    color: transparent;
+.chat{
+background:#080d2b;
+border:2px solid #793dff;
+border-radius:25px;
+padding:25px;
+min-height:400px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+text-align:left;
+box-shadow:0 0 25px #3e20a0;
 }
 
-.tagline {
-    color: #68dfff;
-    font-size: 21px;
-    margin: 12px 0;
+.messages{display:flex;flex-direction:column;gap:18px}
+
+.message{
+background:#151d46;
+padding:18px;
+border-radius:18px;
+line-height:1.6;
+max-width:85%;
 }
 
-.subtitle {
-    font-size: 18px;
-    color: #d8d9ff;
-    line-height: 1.6;
-    margin-bottom: 35px;
+.user{align-self:flex-end;background:#5422a0}
+
+form{
+display:flex;gap:10px;
+margin-top:30px;
 }
 
-.features {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 35px;
+input{
+flex:1;min-width:0;
+background:#101735;
+border:1px solid #7943ff;
+border-radius:30px;
+padding:15px;
+color:white;
+font-size:15px;
+outline:none;
 }
 
-.feature {
-    padding: 15px 22px;
-    border: 2px solid #743aff;
-    border-radius: 35px;
-    background: #080d2c;
-    box-shadow: 0 0 15px #3425a8;
-    font-size: 15px;
+button{
+background:linear-gradient(100deg,#a323ff,#006dff);
+color:white;border:none;
+border-radius:30px;
+padding:14px 20px;
+font-weight:bold;
 }
 
-.feature:nth-child(even) {
-    border-color: #00bfff;
+footer{
+text-align:center;
+margin:45px 0 15px;
+color:#c6c8ff;
+letter-spacing:2px;
 }
 
-.chat {
-    border: 2px solid #813bff;
-    border-radius: 28px;
-    min-height: 480px;
-    padding: 35px 25px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: left;
-    box-shadow: 0 0 25px #3425a8;
-    background: rgba(3, 6, 29, 0.85);
+@media(max-width:500px){
+.chat{padding:15px}
+form{gap:5px}
+button{padding:12px}
+.feature{font-size:13px}
 }
+</style>
+</head>
 
-.message {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-}
+<body>
 
-.sparkle {
-    width: 55px;
-    height:
+<header>
+<a class="home" href="index.html">⌂ Home</a>
+</header>
+
+<main>
+
+<h1>SamyxAI</h1>
+
+<p class="tagline">Smarter. Faster. Together.</p>
+
+<p class="subtitle">
+Your intelligent assistant for learning, creativity and productivity.
+</p>
+
+<div class="features">
+<div class="feature">💬 AI Chat</div>
+<div class="feature">🎓 AI Learning</div>
+<div class="feature">✏️ AI Writing</div>
+<div class="feature">🖼️ Creative Studio</div>
+<div class="feature">📊 AI Business</div>
+</div>
+
+<section class="chat">
+
+<div class="messages" id="messages">
+<div class="message">
+✦ Hello! 👋 I'm your AI assistant.
+How can I help you today? 😊
+</div>
+</div>
+
+<form id="chatForm">
+<input id="userInput" type="text"
+placeholder="Ask SamyxAI anything..." required>
+<button type="submit">Send</button>
+</form>
+
+</section>
+
+</main>
+
+<footer>Your world of possibilities</footer>
+
+<script>
+const form=document.getElementById("chatForm");
+const input=document.getElementById("userInput");
+const messages=document.getElementById("messages");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const question=input.value.trim();
+if(!question)return;
+
+const user=document.createElement("div");
+user.className="message user";
+user.textContent=question;
+messages.appendChild(user);
+
+const reply=document.createElement("div");
+reply.className="message";
+reply.textContent="Thanks for trying SamyxAI! Our AI engine is being prepared. Real AI responses will be available once we connect the AI service.";
+messages.appendChild(reply);
+
+input.value="";
+});
+</script>
+
+</body>
+</html>
